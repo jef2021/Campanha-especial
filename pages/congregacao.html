@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Acceso a la programación | Congregaciones en español — São Paulo</title>
+    <meta name="robots" content="noindex, nofollow" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <header class="hero" style="padding: 28px 0">
+      <div class="container">
+        <a href="../index.html" class="back-link">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M15 6l-6 6 6 6"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          Todas las congregaciones
+        </a>
+      </div>
+    </header>
+
+    <!-- ============ ESTADO 1: congregación no encontrada en la URL ============ -->
+    <section class="not-found" id="not-found-state" hidden>
+      <div class="container">
+        <h1>Parada no encontrada</h1>
+        <p>
+          No encontramos esa congregación. Vuelve y toca nuevamente tu parada.
+        </p>
+        <p>
+          <a class="back-link" href="../index.html"
+            >← Volver a la lista de congregaciones</a
+          >
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ ESTADO 2: portão de senha ("bilhete") ============ -->
+    <section class="gate-section" id="gate-state">
+      <div class="ticket">
+        <div class="ticket__header">
+          <svg
+            class="ticket__lock"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <rect
+              x="5"
+              y="11"
+              width="14"
+              height="9"
+              rx="2"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <path
+              d="M8 11V8a4 4 0 1 1 8 0v3"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+          <p class="ticket__eyebrow">Esp. · acceso restringido</p>
+          <h1 class="ticket__name" id="gate-cong-name">—</h1>
+        </div>
+
+        <div class="ticket__stub">
+          <form class="ticket__form" id="gate-form" autocomplete="off">
+            <label class="field-label" for="gate-password"
+              >Contraseña de tu congregación</label
+            >
+            <div class="field-row">
+              <input
+                type="password"
+                id="gate-password"
+                class="field-input"
+                placeholder="••••••••"
+                inputmode="text"
+                autocomplete="off"
+                required
+              />
+              <button
+                type="button"
+                class="field-toggle"
+                id="toggle-password"
+                aria-label="Mostrar contraseña"
+              >
+                ver
+              </button>
+            </div>
+
+            <button type="submit" class="ticket__submit">Validar acceso</button>
+
+            <p class="ticket__error" id="gate-error" role="alert">
+              Contraseña incorrecta. Confírmala con el anciano de contacto e intenta de nuevo.
+            </p>
+
+            <p class="ticket__help">
+              La contraseña fue acordada previamente con tu anciano de contacto.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ESTADO 3: programación (revelada tras contraseña correcta) ============ -->
+    <section class="schedule-section" id="schedule-state">
+      <div class="container">
+        <div class="schedule-header">
+          <p class="schedule-header__eyebrow">Esp. · programación</p>
+          <h1 id="schedule-cong-name">—</h1>
+          <span
+            class="schedule-header__code"
+            id="schedule-cong-code"
+            hidden
+          ></span>
+          <p style="margin-top: 14px">
+            <a class="back-link" href="../index.html"
+              >← Cambiar de congregación</a
+            >
+          </p>
+          <div class="welcome-text">
+            <p><strong>Queridos hermanos:</strong></p>
+            <p>A continuación, se presenta información relacionada con las reuniones congregacionales, las reuniones para el servicio del campo y otras actividades programadas durante su asignación en la Campaña Especial de Predicación.</p>
+          </div>
+        </div>
+
+        <div id="schedule-content"><!-- preenchido por js/render.js --></div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="container">
+        ¿Dudas o problemas con tu programación? Por favor, escribe a tu anciano de contacto.
+      </div>
+    </footer>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/render.js"></script>
+    <script src="../js/auth.js"></script>
+  </body>
+</html>

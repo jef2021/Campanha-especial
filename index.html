@@ -3,19 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Bienvenidos a São Paulo | Congregaciones en español</title>
+    <title>Bienvenidos | Campaña de Predicación en Español</title>
     <meta
       name="description"
-      content="Página de bienvenida para los delegados que vienen a São Paulo a apoyar las congregaciones de habla hispana. Encuentra aquí la congregación asignada para ti."
+      content="Página de bienvenida para los delegados de la Campaña Especial de Predicación en Español. Elige la ciudad en la que servirás."
     />
 
     <!-- Este sitio es de uso interno de los delegados: no debe aparecer en búsquedas. -->
     <meta name="robots" content="noindex, nofollow" />
 
-    <meta property="og:title" content="Bienvenidos a São Paulo" />
+    <meta property="og:title" content="Campaña de Predicación en Español" />
     <meta
       property="og:description"
-      content="Toca la congregación asignada para ti y consulta la programación."
+      content="Elige la ciudad en la que servirás durante la Campaña Especial de Predicación."
     />
     <meta property="og:image" content="assets/logo.png" />
     <meta property="og:type" content="website" />
@@ -30,57 +30,94 @@
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
-    <!-- ============ HERO / BIENVENIDA ============ -->
+    <!-- ============ HERO / BIENVENIDA GENERAL ============ -->
     <header class="hero">
       <div class="container">
-        <div class="hero__logo-wrap">
-          <img
-            src="assets/logo.png"
-            alt="Logo de la campaña — Delegados en São Paulo"
-            class="hero__logo"
-            id="logo-img"
-            onerror="
-              this.style.display = 'none';
-              document.getElementById('logo-fallback').style.display =
-                'inline-flex';
-            "
-          />
-          <div class="hero__logo-fallback" id="logo-fallback">
-            <span class="dot"></span> SP · DELEGADOS
-          </div>
-        </div>
-
-        <h1 class="hero__title">Bienvenidos a <span>São Paulo</span></h1>
+        <h1 class="hero__title">Bienvenidos a la <span>Campaña</span></h1>
         <p class="hero__subtitle">
-          Tu apoyo en esta campaña especial de predicación significa mucho para
-          nuestras congregaciones. Encuentra a continuación la congregación que
-          te fue asignada.
+          Gracias por apoyar la Campaña Especial de Predicación en Español.
+          Elige a continuación la ciudad en la que servirás para encontrar tu
+          congregación asignada.
         </p>
-
-        <div class="hero__hint">
-          <span>↓ 11 congregaciones en esta línea</span>
-        </div>
       </div>
     </header>
 
-    <!-- ============ LÍNEA DE PARADAS (congregaciones) ============ -->
-    <main class="line-section">
+    <!-- ============ SELECTOR DE CIUDAD ============ -->
+    <main class="city-select">
       <div class="container">
-        <div class="line-section__intro">
-          <p class="eyebrow">Tu parada</p>
-          <h2>Toca tu congregación</h2>
-          <p>
-            Cada parada lleva a la programación específica de esa congregación.
-            Necesitarás la contraseña que fue acordada con el anciano de
-            contacto.
-          </p>
+        <div class="city-select__intro">
+          <p class="eyebrow">Tu ciudad</p>
+          <h2>¿Dónde servirás?</h2>
+          <p>Toca el logo de tu ciudad para continuar.</p>
         </div>
 
-        <ul class="line" id="line-list" aria-label="Lista de congregaciones">
-          <!-- Los 11 elementos son generados automáticamente por js/main.js
-             a partir de js/data.js — para agregar o quitar una congregación,
-             solo hay que editar data.js, sin tocar este archivo. -->
-        </ul>
+        <div class="city-grid">
+          <a class="city-card" href="pages/sao-paulo.html">
+            <div class="city-card__logo-wrap">
+              <img
+                src="assets/logo.png"
+                alt="Logo de la campaña — São Paulo"
+                class="city-card__logo"
+                id="logo-sp"
+                onerror="
+                  this.style.display = 'none';
+                  document.getElementById('logo-sp-fallback').style.display =
+                    'flex';
+                "
+              />
+              <div class="city-card__logo-fallback" id="logo-sp-fallback">
+                SP
+              </div>
+            </div>
+            <p class="city-card__eyebrow">Campaña de Predicación en Español</p>
+            <h3 class="city-card__name">São Paulo</h3>
+            <span class="city-card__cta">
+              Ver congregaciones
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M9 6l6 6-6 6"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+          </a>
+
+          <a class="city-card" href="pages/benjamin-constant.html">
+            <div class="city-card__logo-wrap">
+              <img
+                src="assets/logo-benjamin-constant.jpg"
+                alt="Logo de la campaña — Benjamin Constant"
+                class="city-card__logo"
+                id="logo-bc"
+                onerror="
+                  this.style.display = 'none';
+                  document.getElementById('logo-bc-fallback').style.display =
+                    'flex';
+                "
+              />
+              <div class="city-card__logo-fallback" id="logo-bc-fallback">
+                BC
+              </div>
+            </div>
+            <p class="city-card__eyebrow">Campaña de Predicación en Español</p>
+            <h3 class="city-card__name">Benjamin Constant</h3>
+            <span class="city-card__cta">
+              Ver congregación
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M9 6l6 6-6 6"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+          </a>
+        </div>
       </div>
     </main>
 
@@ -90,8 +127,5 @@
         contacto.
       </div>
     </footer>
-
-    <script src="js/data.js"></script>
-    <script src="js/main.js"></script>
   </body>
 </html>

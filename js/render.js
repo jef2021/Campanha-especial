@@ -162,7 +162,7 @@
     );
     return infoCard({
       icon: iconCompass(),
-      title: points.length > 1 ? "Puntos de salida" : "Punto de salida",
+      title: points.length > 1 ? "Puntos de salida para la predicación" : "Punto de salida para la predicación",
       lines,
     });
   }
@@ -207,6 +207,8 @@
         Información útil de la zona donde servirá
       </a>` : "";
 
+    const extraLinksHTML = renderExtraLinks(cong);
+
     const missionText = `
       <div class="mission-text">
         <p>Queremos informar a los invitados que el objetivo de su visita será colaborar con nosotros en la labor de iniciar y dirigir cursos bíblicos. Nuestro deseo es compartir con todos las valiosas verdades de la Biblia que tanto amamos para ayudarlos a amar a Jehová, seguir a Cristo, bautizarse y alcanzar la felicidad eterna.</p>
@@ -214,7 +216,7 @@
 
     return `
       <div class="schedule-block">
-        <h2 class="schedule-block__title">Programación del servicio del campo</h2>
+        <h2 class="schedule-block__title">Programa para el servicio del campo</h2>
         <div class="field-table-wrap" tabindex="0" role="group" aria-label="Tabla de programación semanal, desplazable horizontalmente">
           <table class="field-table">
             <thead><tr><th class="field-table__corner"></th>${headerCells}</tr></thead>
@@ -223,27 +225,56 @@
         </div>
         ${notesHTML}
         ${infoPdfLink}
+        ${extraLinksHTML}
         ${missionText}
       </div>`;
   }
 
+  /** Links extra opcionais, mostrados logo após la tabla de servicio del campo */
+  function renderExtraLinks(cong) {
+    if (!cong.extraLinks || cong.extraLinks.length === 0) return "";
+    const linkIcon = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true" width="18" height="18">
+      <path d="M9 15l6-6M10 6l.9-.9a3.5 3.5 0 0 1 5 5L15 11M14 18l-.9.9a3.5 3.5 0 0 1-5-5L9 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`;
+    const links = cong.extraLinks
+      .map(
+        (l) => `
+      <a class="info-pdf-link" href="${escapeHTML(l.href)}" target="_blank" rel="noopener">
+        ${linkIcon}
+        ${escapeHTML(l.label)}
+      </a>`
+      )
+      .join("");
+    return `<div class="extra-links">${links}</div>`;
+  }
+
   function renderContact(cong) {
     if (!cong.contact) return "";
-    const { name, phone } = cong.contact;
-    let buttons = "";
-    if (phone) {
-      buttons = `
-        <div class="contact-card__actions">
-          <a class="contact-btn" href="tel:+${phone}">${iconPhone()} Llamar</a>
-          <a class="contact-btn contact-btn--whatsapp" href="https://wa.me/${phone}" target="_blank" rel="noopener">${iconWhatsapp()} WhatsApp</a>
-        </div>`;
-    }
-    return `
-      <div class="contact-card">
-        <p class="contact-card__label">Anciano de contacto</p>
-        <p class="contact-card__name">${escapeHTML(name)}</p>
-        ${buttons}
-      </div>`;
+    // Aceita tanto um único contato ({name, phone}) quanto uma lista de
+    // contatos ([{name, phone}, ...]) — usado quando há más de un anciano.
+    const contacts = Array.isArray(cong.contact) ? cong.contact : [cong.contact];
+    if (contacts.length === 0) return "";
+
+    const cards = contacts
+      .map(({ name, phone }) => {
+        let buttons = "";
+        if (phone) {
+          buttons = `
+            <div class="contact-card__actions">
+              <a class="contact-btn" href="tel:+${phone}">${iconPhone()} Llamar</a>
+              <a class="contact-btn contact-btn--whatsapp" href="https://wa.me/${phone}" target="_blank" rel="noopener">${iconWhatsapp()} WhatsApp</a>
+            </div>`;
+        }
+        return `
+          <div class="contact-card">
+            <p class="contact-card__label">Anciano de contacto</p>
+            <p class="contact-card__name">${escapeHTML(name)}</p>
+            ${buttons}
+          </div>`;
+      })
+      .join("");
+
+    return contacts.length > 1 ? `<div class="contact-card-group">${cards}</div>` : cards;
   }
 
   /**

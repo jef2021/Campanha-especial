@@ -1034,3 +1034,171 @@ button {
   flex-shrink: 0;
   opacity: 0.85;
 }
+
+/* ------------------------------------------------------------------
+   Links extra (ex.: "Asignaciones para las reuniones", "Arreglos de
+   conferencia") — mostrados logo após la tabla de servicio del campo
+   ------------------------------------------------------------------ */
+.extra-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 4px;
+  margin-bottom: 12px;
+}
+
+.extra-links .info-pdf-link {
+  margin-top: 4px;
+  margin-bottom: 0;
+}
+
+/* ------------------------------------------------------------------
+   Grupo de cartões de contato — quando há más de un anciano de contacto
+   ------------------------------------------------------------------ */
+.contact-card-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (min-width: 560px) {
+  .contact-card-group {
+    flex-direction: row;
+  }
+
+  .contact-card-group .contact-card {
+    flex: 1;
+  }
+}
+
+/* ==========================================================================
+   PÁGINA DE BIENVENIDA / SELECTOR DE CIUDAD (index.html raíz)
+   ========================================================================== */
+.city-select {
+  padding: 8px 0 24px;
+}
+
+.city-select__intro {
+  text-align: center;
+  max-width: 480px;
+  margin: 40px auto 44px;
+}
+
+.city-select__intro h2 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  margin: 10px 0 10px;
+}
+
+.city-select__intro p {
+  margin: 0;
+  opacity: 0.75;
+}
+
+.city-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+@media (min-width: 560px) {
+  .city-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.city-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  background: #fff;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-lg);
+  padding: 32px 24px;
+  text-decoration: none;
+  color: var(--ink-900);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.18s ease, box-shadow 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.city-card:hover,
+.city-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: var(--accent-amber);
+}
+
+.city-card__logo-wrap {
+  width: 128px;
+  height: 128px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.city-card__logo {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 14px;
+}
+
+.city-card__logo-fallback {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  background: var(--paper-100);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 14px;
+  text-align: center;
+  color: var(--ink-700);
+  padding: 8px;
+}
+
+.city-card__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-blue);
+  font-weight: 700;
+  margin: 0;
+}
+
+.city-card__name {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 21px;
+  text-align: center;
+  margin: 0;
+}
+
+.city-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-700);
+  opacity: 0.8;
+}
+
+.city-card__cta svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.18s ease;
+}
+
+.city-card:hover .city-card__cta svg,
+.city-card:focus-visible .city-card__cta svg {
+  transform: translateX(3px);
+}

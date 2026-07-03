@@ -1,6 +1,8 @@
 /**
- * main.js — solo se ejecuta en la página principal (index.html).
- * Construye la lista de "paradas" (congregaciones) a partir de js/data.js.
+ * main.js — se ejecuta en las páginas de cada ciudad (pages/sao-paulo.html
+ * y pages/benjamin-constant.html). Construye la lista de "paradas"
+ * (congregaciones) a partir de js/data.js, filtrada por la ciudad indicada
+ * en el atributo data-city del <ul id="line-list">.
  */
 (function () {
   "use strict";
@@ -8,6 +10,11 @@
   const list = document.getElementById("line-list");
 
   if (!list || !window.CONGREGATIONS) return;
+
+  const cityFilter = list.dataset.city || null;
+  const congregations = cityFilter
+    ? window.CONGREGATIONS.filter((c) => c.city === cityFilter)
+    : window.CONGREGATIONS;
 
   const chevronSVG = `
     <svg class="stop__chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -24,7 +31,7 @@
     "--skyline-6",
   ];
 
-  window.CONGREGATIONS.forEach((cong, index) => {
+  congregations.forEach((cong, index) => {
     const li = document.createElement("li");
     li.className = "stop";
     const colorVar = SKYLINE_COLORS[index % SKYLINE_COLORS.length];
@@ -36,7 +43,7 @@
       : `<span class="stop__pending">Pendiente</span>`;
 
     li.innerHTML = `
-      <a class="stop__link" href="pages/congregacao.html?c=${encodeURIComponent(cong.slug)}">
+      <a class="stop__link" href="congregacao.html?c=${encodeURIComponent(cong.slug)}">
         <span class="stop__text">
           <span class="stop__tag">Esp.</span>
           <span class="stop__name">${cong.name}</span>

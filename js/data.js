@@ -8,8 +8,15 @@
  * slug              identificador único usado na URL (?c=slug)
  * name              nome exibido (sem o prefixo "Esp.")
  * password          senha de acesso à página da congregação
+ * city              "sao-paulo" | "benjamin-constant" — define a qual página
+ *                     de cidade (pages/sao-paulo.html ou
+ *                     pages/benjamin-constant.html) esta congregação pertence
  * infoCardPdf       caminho relativo ao PDF com informações úteis da zona
  * code              (opcional) código da congregação, ex.: "ESP-007"
+ * extraLinks        (opcional) [{ label, href }] — links extra exibidos
+ *                     logo após a tabela "Programa para el servicio del
+ *                     campo" (ex.: asignaciones de reuniones, arreglos de
+ *                     conferencia)
  *
  * meetingHall        { address }
  *                     — endereço do Salón del Reino. null se ainda não há dados.
@@ -35,10 +42,12 @@
  *                        notes: [string]
  *                      } | null
  *
- * contact             { name, phone? } | null
- *                     — phone, quando existir, no formato só-dígitos com
- *                       código do país (ex.: "5511999998888"), usado para
- *                       gerar os botões de ligar/WhatsApp.
+ * contact             { name, phone? } | [{ name, phone? }, ...] | null
+ *                     — pode ser um único contato ou uma lista, quando há
+ *                       mais de um anciano de contacto. phone, quando
+ *                       existir, no formato só-dígitos com código do país
+ *                       (ex.: "5511999998888"), usado para gerar os botões
+ *                       de ligar/WhatsApp.
  */
 
 // Dados do Evento de Hospitalidad — compartilhados por todas as congregações
@@ -58,6 +67,7 @@ const CONGREGATIONS = [
     slug: "vila-guilherme",
     name: "Vila Guilherme",
     password: "gui75p",
+    city: "sao-paulo",
     infoCardPdf: "../pdfs/card-vila-guilherme.pdf",
     meetingHall: { address: "Av. Angelina, 581 – Vila Leonor – São Paulo – SP" },
     congregationMeetings: [
@@ -68,8 +78,8 @@ const CONGREGATIONS = [
     hospitalityEvent: HOSPITALITY_EVENT,
     fieldService: {
       meetingPoints: [
-        { label: "Punto de salida", address: "Salón del Reino – Av. Angelina, 581 – Vila Leonor – São Paulo – SP" },
-        { label: "Punto de salida", address: "Salón del Reino – Rua Gávea, 1012 – Vila Maria – São Paulo – SP" },
+        { label: "Punto de salida para la predicación", address: "Salón del Reino – Av. Angelina, 581 – Vila Leonor – São Paulo – SP" },
+        { label: "Punto de salida para la predicación", address: "Salón del Reino – Rua Gávea, 1012 – Vila Maria – São Paulo – SP" },
       ],
       schedule: [
         {
@@ -95,11 +105,12 @@ const CONGREGATIONS = [
     slug: "vila-sabrina",
     name: "Vila Sabrina",
     password: "sab92a",
+    city: "sao-paulo",
     infoCardPdf: "../pdfs/card-vila-sabrina.pdf",
     meetingHall: { address: "Avenida Gustavo Adolfo, 2720 – Vila Sabrina – São Paulo – SP" },
     congregationMeetings: [
       { day: "Miércoles", time: "19:45" },
-      { day: "Domingo", time: "09:30" },
+      { day: "Domingo", time: "10:00" },
     ],
     congregationEvent: null,
     hospitalityEvent: HOSPITALITY_EVENT,
@@ -132,6 +143,7 @@ const CONGREGATIONS = [
     slug: "central",
     name: "Central",
     password: "cen12j",
+    city: "sao-paulo",
     infoCardPdf: "../pdfs/card-central.pdf",
     meetingHall: { address: "Rua Camomil, 51 – Canindé – São Paulo – SP – CEP: 03032-010" },
     congregationMeetings: [
@@ -142,7 +154,7 @@ const CONGREGATIONS = [
     hospitalityEvent: HOSPITALITY_EVENT,
     fieldService: {
       meetingPoints: [
-        { label: "Punto de salida", address: "Rua Camomil, 51 – Canindé – São Paulo – SP – CEP: 03032-010" },
+        { label: "Punto de salida para la predicación", address: "Rua Camomil, 51 – Canindé – São Paulo – SP – CEP: 03032-010" },
       ],
       schedule: [
         {
@@ -164,6 +176,7 @@ const CONGREGATIONS = [
     slug: "casa-verde",
     name: "Casa Verde",
     password: "ver61f",
+    city: "sao-paulo",
     infoCardPdf: "../pdfs/card-casa-verde.pdf",
     meetingHall: { address: "Santa Eudóxia, 1023 – Parque Peruche – CEP 02533-011 – São Paulo – SP" },
     congregationMeetings: [
@@ -174,7 +187,7 @@ const CONGREGATIONS = [
     hospitalityEvent: HOSPITALITY_EVENT,
     fieldService: {
       meetingPoints: [
-        { label: "Punto de salida", address: "Santa Eudóxia, 1023 – Parque Peruche – CEP 02533-011 – São Paulo – SP" },
+        { label: "Punto de salida para la predicación", address: "Santa Eudóxia, 1023 – Parque Peruche – CEP 02533-011 – São Paulo – SP" },
       ],
       schedule: [
         {
@@ -200,6 +213,7 @@ const CONGREGATIONS = [
     slug: "belem",
     name: "Belém",
     password: "bel46h",
+    city: "sao-paulo",
     infoCardPdf: "../pdfs/card-belem.pdf",
     code: "ESP-007",
     meetingHall: { address: "Calle Nicolau Barreto, 113 – Belém – São Paulo – SP – CEP: 03047-010" },
@@ -211,7 +225,7 @@ const CONGREGATIONS = [
     hospitalityEvent: HOSPITALITY_EVENT,
     fieldService: {
       meetingPoints: [
-        { label: "Punto de salida", address: "Salón del Reino – Calle Nicolau Barreto, 113 – Belém – São Paulo – SP" },
+        { label: "Punto de salida para la predicación", address: "Salón del Reino – Calle Nicolau Barreto, 113 – Belém – São Paulo – SP" },
       ],
       schedule: [
         {
@@ -237,6 +251,7 @@ const CONGREGATIONS = [
     slug: "mooca",
     name: "Mooca",
     password: "moo32i",
+    city: "sao-paulo",
     infoCardPdf: "../pdfs/card-mooca.pdf",
     meetingHall: { address: "Rua Tamarataca, 249 – Parque da Mooca – São Paulo – SP – CEP: 03119-010" },
     congregationMeetings: [
@@ -250,7 +265,7 @@ const CONGREGATIONS = [
     hospitalityEvent: HOSPITALITY_EVENT,
     fieldService: {
       meetingPoints: [
-        { label: "Punto de salida", address: "Congregación Mooca – Rua Tamarataca, 249 – Parque da Mooca – São Paulo – SP" },
+        { label: "Punto de salida para la predicación", address: "Congregación Mooca – Rua Tamarataca, 249 – Parque da Mooca – São Paulo – SP" },
         { label: "Jueves", address: "Congregación Vila das Mercês – Rua Angaturama, 347 – Vila das Mercês" },
       ],
       schedule: [
@@ -276,6 +291,7 @@ const CONGREGATIONS = [
     slug: "cambuci",
     name: "Cambuci",
     password: "cam58s",
+    city: "sao-paulo",
     infoCardPdf: "../pdfs/card-cambuci.pdf",
     meetingHall: { address: "Av. Lacerda Franco, 253 – Cambuci – São Paulo – SP – CEP: 01536-000" },
     congregationMeetings: [
@@ -289,7 +305,7 @@ const CONGREGATIONS = [
     hospitalityEvent: null,
     fieldService: {
       meetingPoints: [
-        { label: "Punto de salida", address: "Av. Lacerda Franco, 253 – Cambuci – São Paulo – SP – CEP: 01536-000" },
+        { label: "Punto de salida para la predicación", address: "Av. Lacerda Franco, 253 – Cambuci – São Paulo – SP – CEP: 01536-000" },
       ],
       schedule: [
         {
@@ -319,6 +335,7 @@ const CONGREGATIONS = [
     slug: "penha-de-franca",
     name: "Penha de França",
     password: "fra85k",
+    city: "sao-paulo",
     infoCardPdf: "../pdfs/card-penha-de-franca.pdf",
     meetingHall: { address: "R. Arerê, 66 – Vl. Laís – São Paulo – SP – CEP: 03611-070" },
     congregationMeetings: [
@@ -337,7 +354,7 @@ const CONGREGATIONS = [
     },
     fieldService: {
       meetingPoints: [
-        { label: "Punto de salida", address: "R. Arerê, 66 – Vl. Laís – São Paulo – SP – CEP: 03611-070" },
+        { label: "Punto de salida para la predicación", address: "R. Arerê, 66 – Vl. Laís – São Paulo – SP – CEP: 03611-070" },
       ],
       schedule: [
         {
@@ -359,6 +376,7 @@ const CONGREGATIONS = [
     slug: "cangaiba",
     name: "Cangaíba",
     password: "can39y",
+    city: "sao-paulo",
     infoCardPdf: "../pdfs/card-cangaiba.pdf",
     meetingHall: { address: "Calle Monsenhor Tabosa, nº 62 – Vila Cisper – São Paulo – SP" },
     congregationMeetings: [
@@ -369,7 +387,7 @@ const CONGREGATIONS = [
     hospitalityEvent: HOSPITALITY_EVENT,
     fieldService: {
       meetingPoints: [
-        { label: "Punto de salida", address: "Calle Monsenhor Tabosa, nº 62 – Vila Cisper" },
+        { label: "Punto de salida para la predicación", address: "Calle Monsenhor Tabosa, nº 62 – Vila Cisper" },
       ],
       schedule: [
         {
@@ -395,6 +413,7 @@ const CONGREGATIONS = [
     slug: "sao-miguel",
     name: "São Miguel",
     password: "mig17m",
+    city: "sao-paulo",
     infoCardPdf: "../pdfs/card-sao-miguel.pdf",
     meetingHall: { address: "Rua Maria Branca, 376 – Vila Rosária – São Paulo – SP – CEP: 08021-020" },
     congregationMeetings: [
@@ -432,6 +451,7 @@ const CONGREGATIONS = [
     slug: "cidade-lider",
     name: "Cidade Líder",
     password: "lid84a",
+    city: "sao-paulo",
     infoCardPdf: "../pdfs/card-cidade-lider.pdf",
     meetingHall: { address: "Calle Arco-Verde, 454 – Vila Guilhermina – São Paulo – SP" },
     congregationMeetings: [
@@ -464,6 +484,74 @@ const CONGREGATIONS = [
     contact: { name: "Beto", phone: "5511982737135" },
   },
 ];
+
+// ------------------------------------------------------------------
+// Congregación de la Campaña Especial de Predicación en Español —
+// Benjamin Constant (AM)
+// ------------------------------------------------------------------
+const BENJAMIN_CONSTANT_CONGREGATIONS = [
+  {
+    slug: "benjamin-constant",
+    name: "Benjamin Constant",
+    password: "ben26b",
+    city: "benjamin-constant",
+    meetingHall: {
+      address: "Av. Vinte e Um de Abril, 696 – Centro – Benjamin Constant – AM – CEP: 69630-000",
+    },
+    congregationMeetings: [
+      { day: "Martes", time: "19:00" },
+      { day: "Sábado", time: "19:30" },
+    ],
+    congregationEvent: null,
+    hospitalityEvent: {
+      address: "Salón del Reino – Av. Vinte e Um de Abril, 696 – Centro – Benjamin Constant – AM",
+      note: "El anciano de contacto te dará más detalles sobre este evento.",
+    },
+    fieldService: {
+      meetingPoints: [
+        {
+          label: "Punto de salida para la predicación",
+          address: "Salón del Reino – Av. Vinte e Um de Abril, 696 – Centro – Benjamin Constant – AM",
+        },
+      ],
+      schedule: [
+        {
+          period: "Mañana", time: "08:30", note: "Domingo: 07:45",
+          days: {
+            lunes: "BC", martes: "BC", miercoles: "BC", jueves: "BC",
+            viernes: "Islandia / Lasa / Petrópolis", sabado: "BC",
+            domingo: "Islandia / Lasa / Petrópolis",
+          },
+        },
+        {
+          period: "Tarde", time: "16:30", note: "Jueves: 16:00",
+          days: {
+            lunes: "BC", martes: "Reunión", miercoles: "BC",
+            jueves: "Islandia / Lasa / Petrópolis", viernes: "Libre",
+            sabado: "Reunión", domingo: "Libre",
+          },
+        },
+      ],
+      notes: [
+        "BC = territorio de la congregación Benjamin Constant.",
+        "Islandia / Lasa / Petrópolis = localidades vecinas.",
+      ],
+    },
+    // Enlaces adicionales, mostrados después de la tabla de servicio del campo
+    extraLinks: [
+      { label: "Asignaciones para las reuniones", href: "../pdfs/programa-julio-campana.pdf" },
+      { label: "Arreglos de conferencia", href: "../assets/arreglos-conferencia-julio.jpg" },
+    ],
+    // Esta congregación tiene dos ancianos de contacto
+    contact: [
+      { name: "Jorge Reyes", phone: "559784127110" },
+      { name: "Milton Gomes", phone: "556292608585" },
+    ],
+  },
+];
+
+// Une las congregaciones de todas las ciudades en una sola lista
+CONGREGATIONS.push(...BENJAMIN_CONSTANT_CONGREGATIONS);
 
 // Disponibiliza os dados para os outros scripts (main.js, auth.js, render.js)
 window.CONGREGATIONS = CONGREGATIONS;

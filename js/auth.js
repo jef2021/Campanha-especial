@@ -27,6 +27,23 @@
   document.title = `Esp. ${cong.name} | Acceso a la programación`;
   document.getElementById("gate-cong-name").textContent = cong.name;
   document.getElementById("schedule-cong-name").textContent = cong.name;
+
+  // --- Ajusta los links "volver" para apuntar a la página de la ciudad
+  //     correspondiente (São Paulo o Benjamin Constant) --------------------
+  const cityPage = cong.city === "benjamin-constant" ? "benjamin-constant.html" : "sao-paulo.html";
+  const cityLabel = cong.city === "benjamin-constant" ? "Benjamin Constant" : "São Paulo";
+
+  const topBackLink = document.getElementById("top-back-link");
+  const topBackLinkText = document.getElementById("top-back-link-text");
+  if (topBackLink && topBackLinkText) {
+    topBackLink.setAttribute("href", cityPage);
+    topBackLinkText.textContent = `Todas las congregaciones de ${cityLabel}`;
+  }
+
+  const scheduleBackLink = document.getElementById("schedule-back-link");
+  if (scheduleBackLink) {
+    scheduleBackLink.setAttribute("href", cityPage);
+  }
   const codeEl = document.getElementById("schedule-cong-code");
   if (codeEl) {
     if (cong.code) {

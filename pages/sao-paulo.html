@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>São Paulo | Congregaciones en español</title>
+    <meta
+      name="description"
+      content="Página de bienvenida para los delegados que vienen a São Paulo a apoyar las congregaciones de habla hispana. Encuentra aquí la congregación asignada para ti."
+    />
+
+    <!-- Este sitio es de uso interno de los delegados: no debe aparecer en búsquedas. -->
+    <meta name="robots" content="noindex, nofollow" />
+
+    <meta property="og:title" content="Campaña de Predicación en Español — São Paulo" />
+    <meta
+      property="og:description"
+      content="Toca la congregación asignada para ti y consulta la programación."
+    />
+    <meta property="og:image" content="../assets/logo.png" />
+    <meta property="og:type" content="website" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <!-- ============ HERO / BIENVENIDA ============ -->
+    <header class="hero">
+      <div class="container">
+        <a href="../index.html" class="back-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M15 6l-6 6 6 6"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          Elegir otra ciudad
+        </a>
+
+        <div class="hero__logo-wrap">
+          <img
+            src="../assets/logo.png"
+            alt="Logo de la campaña — Delegados en São Paulo"
+            class="hero__logo"
+            id="logo-img"
+            onerror="
+              this.style.display = 'none';
+              document.getElementById('logo-fallback').style.display =
+                'inline-flex';
+            "
+          />
+          <div class="hero__logo-fallback" id="logo-fallback">
+            <span class="dot"></span> SP · DELEGADOS
+          </div>
+        </div>
+
+        <h1 class="hero__title">Bienvenidos a <span>São Paulo</span></h1>
+        <p class="hero__subtitle">
+          Tu apoyo en esta campaña especial de predicación significa mucho para
+          nuestras congregaciones. Encuentra a continuación la congregación que
+          te fue asignada.
+        </p>
+
+        <div class="hero__hint">
+          <span>↓ 11 congregaciones en esta línea</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============ LÍNEA DE PARADAS (congregaciones) ============ -->
+    <main class="line-section">
+      <div class="container">
+        <div class="line-section__intro">
+          <p class="eyebrow">Tu parada</p>
+          <h2>Toca tu congregación</h2>
+          <p>
+            Cada parada lleva a la programación específica de esa congregación.
+            Necesitarás la contraseña que fue acordada con el anciano de
+            contacto.
+          </p>
+        </div>
+
+        <ul class="line" id="line-list" data-city="sao-paulo" aria-label="Lista de congregaciones">
+          <!-- Los 11 elementos son generados automáticamente por js/main.js
+             a partir de js/data.js — para agregar o quitar una congregación,
+             solo hay que editar data.js, sin tocar este archivo. -->
+        </ul>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        ¿Dudas o problemas para acceder a tu página? Habla con tu anciano de
+        contacto.
+      </div>
+    </footer>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/main.js"></script>
+  </body>
+</html>

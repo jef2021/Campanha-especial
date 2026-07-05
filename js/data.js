@@ -56,7 +56,7 @@ const HOSPITALITY_EVENT = {
   address: "Calle Silva Bueno, 1412 – Ipiranga – São Paulo – SP",
   parking: "Calle Almirante Lobo, 777 – Ipiranga – São Paulo – SP",
   metro: "Estación Sacomã (1,4 km | 19 min caminando)",
-  schedule: "Domingos, 17:00 h",
+  schedule: "Domingos 12, 19 y 26/07 (17:00 h) · sábado 01/08 (17:00 h)",
   note: "El anciano de contacto te dará más detalles sobre cuándo podrás asistir a ese evento.",
 };
 window.HOSPITALITY_EVENT = HOSPITALITY_EVENT;
@@ -298,11 +298,17 @@ const CONGREGATIONS = [
       { day: "Martes", time: "19:45" },
       { day: "Domingo", time: "10:00" },
     ],
-    congregationEvent: {
-      address: "Av. Lacerda Franco, 253 – Cambuci – São Paulo – SP – CEP: 01536-000",
-      note: "Desayuno con los hermanos en el salón, antes de la reunión de los domingos.",
-    },
-    hospitalityEvent: null,
+    congregationEvent: null,
+    // Cambuci es la única congregación con dos eventos de hospitalidad:
+    // el evento estándar de la campaña y el desayuno propio de la congregación.
+    hospitalityEvent: [
+      HOSPITALITY_EVENT,
+      {
+        title: "Evento de hospitalidad, desayuno",
+        address: "Av. Lacerda Franco, 253 – Cambuci – São Paulo – SP – CEP: 01536-000",
+        note: "Desayuno con los hermanos en el salón, antes de la reunión de los domingos.",
+      },
+    ],
     fieldService: {
       meetingPoints: [
         { label: "Punto de salida para la predicación", address: "Av. Lacerda Franco, 253 – Cambuci – São Paulo – SP – CEP: 01536-000" },
@@ -347,11 +353,7 @@ const CONGREGATIONS = [
       schedule: "Domingo, 09:00",
       note: "El anciano de contacto le brindará más información.",
     },
-    hospitalityEvent: {
-      ...HOSPITALITY_EVENT,
-      schedule: "Domingos 12, 19 y 26/07 (por la tarde) · sábado 01/08 (por la tarde)",
-      address: "Salón del Reino – Congregación Parada Inglesa – Av. General Ataliba Leonel, 3339 – Parada Inglesa – São Paulo – SP – CEP: 02242-001",
-    },
+    hospitalityEvent: HOSPITALITY_EVENT,
     fieldService: {
       meetingPoints: [
         { label: "Punto de salida para la predicación", address: "R. Arerê, 66 – Vl. Laís – São Paulo – SP – CEP: 03611-070" },
@@ -505,6 +507,7 @@ const BENJAMIN_CONSTANT_CONGREGATIONS = [
     congregationEvent: null,
     hospitalityEvent: {
       address: "Salón del Reino – Av. Vinte e Um de Abril, 696 – Centro – Benjamin Constant – AM",
+      schedule: "Domingo, 18:00 h",
       note: "El anciano de contacto te dará más detalles sobre este evento.",
     },
     fieldService: {

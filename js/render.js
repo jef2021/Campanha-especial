@@ -121,7 +121,7 @@
   }
 
   /** Card especial para o Evento de Hospitalidad com todos os detalhes */
-  function renderHospitalityEvent(event) {
+  function renderHospitalityEvent(event, title) {
     if (!event) return "";
     const lines = [];
 
@@ -147,7 +147,7 @@
 
     return infoCard({
       icon: iconHandshake(),
-      title: "Evento de hospitalidad",
+      title: title || "Evento de hospitalidad",
       lines,
       footnote: event.note,
     });
@@ -293,17 +293,24 @@
       return;
     }
 
-    // Usa renderHospitalityEvent para o evento de hospitalidad (com detalhes completos)
-    // e renderEventCard para outros eventos da congregação
-    const hospitalityCard = cong.hospitalityEvent
-      ? renderHospitalityEvent(cong.hospitalityEvent)
-      : "";
+    // Usa renderHospitalityEvent para o(s) evento(s) de hospitalidad (com detalhes
+    // completos) e renderEventCard para outros eventos da congregação.
+    // cong.hospitalityEvent pode ser um único objeto ou uma lista de objetos
+    // (ex.: Cambuci, que tem el evento de hospitalidad estándar + desayuno).
+    const hospitalityEvents = Array.isArray(cong.hospitalityEvent)
+      ? cong.hospitalityEvent
+      : cong.hospitalityEvent
+      ? [cong.hospitalityEvent]
+      : [];
+    const hospitalityCards = hospitalityEvents
+      .map((ev) => renderHospitalityEvent(ev, ev && ev.title))
+      .join("");
 
     const cards = [
       renderMeetingHall(cong),
       renderCongregationMeetings(cong),
       renderEventCard(cong.congregationEvent, "Evento de la congregación"),
-      hospitalityCard,
+      hospitalityCards,
       renderMeetingPoints(cong),
     ]
       .filter(Boolean)

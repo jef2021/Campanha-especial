@@ -155,6 +155,7 @@ const CONGREGATIONS = [
     fieldService: {
       meetingPoints: [
         { label: "Punto de salida para la predicación", address: "Rua Camomil, 51 – Canindé – São Paulo – SP – CEP: 03032-010" },
+        { label: "Jueves (mañana y tarde)", address: "R. Barão de Tatuí, 120 – Santa Cecília – São Paulo – SP – CEP: 01226-030" },
       ],
       schedule: [
         {

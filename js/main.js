@@ -12,9 +12,10 @@
   if (!list || !window.CONGREGATIONS) return;
 
   const cityFilter = list.dataset.city || null;
-  const congregations = cityFilter
+  const congregations = (cityFilter
     ? window.CONGREGATIONS.filter((c) => c.city === cityFilter)
-    : window.CONGREGATIONS;
+    : window.CONGREGATIONS
+  ).slice().sort((a, b) => a.name.localeCompare(b.name, "es"));
 
   const chevronSVG = `
     <svg class="stop__chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true">

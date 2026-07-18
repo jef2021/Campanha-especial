@@ -56,7 +56,7 @@ const HOSPITALITY_EVENT = {
   address: "Calle Silva Bueno, 1412 – Ipiranga – São Paulo – SP",
   parking: "Calle Almirante Lobo, 777 – Ipiranga – São Paulo – SP",
   metro: "Estación Sacomã (1,4 km | 19 min caminando)",
-  schedule: "Domingos 12, 19 y 26/07 (17:00 h) · sábado 01/08 (17:00 h)",
+  schedule: "Domingos 12, 26/07 (17:00 h) · sábado 18/07 y 01/08 (16:30 h)",
   note: "El anciano de contacto te dará más detalles sobre cuándo podrás asistir a ese evento.",
 };
 window.HOSPITALITY_EVENT = HOSPITALITY_EVENT;
@@ -164,7 +164,7 @@ const CONGREGATIONS = [
         },
         {
           period: "Tarde", time: "15:45",
-          days: { lunes: "Casa en casa", martes: "Casa en casa", miercoles: "Casa en casa", jueves: "Casa en casa", viernes: "Casa en casa", sabado: "Casa en casa", domingo: "Casa en casa" },
+          days: { lunes: "Casa en casa", martes: "Casa en casa", miercoles: "no hay salida de campo", jueves: "Casa en casa", viernes: "Casa en casa", sabado: "Casa en casa", domingo: "Casa en casa" },
         },
       ],
       notes: ["(*) Estos horarios serán informados durante la semana."],

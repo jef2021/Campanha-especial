@@ -53,8 +53,8 @@
 // Dados do Evento de Hospitalidad — compartilhados por todas as congregações
 const HOSPITALITY_EVENT = {
   venueName: "Grupo Escolar Visconde de Itaúna",
-  address: "Calle Silva Bueno, 1412 – Ipiranga – São Paulo – SP",
-  parking: "Calle Almirante Lobo, 777 – Ipiranga – São Paulo – SP",
+  address: "Rua Silva Bueno, 1412 – Ipiranga – São Paulo – SP",
+  parking: "Rua Almirante Lobo, 777 – Ipiranga – São Paulo – SP",
   metro: "Estación Sacomã (1,4 km | 19 min caminando)",
   schedule: "Domingos 12, 26/07 (17:00 h) · sábado 18/07 y 01/08 (16:30 h)",
   note: "El anciano de contacto te dará más detalles sobre cuándo podrás asistir a ese evento.",
